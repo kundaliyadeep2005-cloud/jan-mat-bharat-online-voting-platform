@@ -22,7 +22,7 @@
                 <span style="color:#2563EB;">&#x1F465;</span>
                 <span>TOTAL REGISTERED CITIZENS</span>
             </div>
-            <div class="adm-stat-val">10</div>
+            <div class="adm-stat-val"><asp:Label ID="lblTotalVoters" runat="server" Text="0" /></div>
             <div class="adm-stat-footer">
                 <span class="text-green">&#x25B2; Growing Base</span>
             </div>
@@ -34,140 +34,90 @@
                 <span style="color:#EAB308;">&#x2714;</span>
                 <span>ELECTRONIC BALLOTS CAST</span>
             </div>
-            <div class="adm-stat-val">21</div>
+            <div class="adm-stat-val"><asp:Label ID="lblTotalVotes" runat="server" Text="0" /></div>
             <div class="adm-stat-footer">
                 <span class="text-blue">Total Recorded</span>
             </div>
         </div>
 
-        <!-- Card 3: SUPPORT INQUIRIES -->
+        <!-- Card 3: TOTAL PARTIES -->
         <div class="adm-stat-card">
             <div class="adm-stat-header">
-                <span style="color:#138808;">&#x1F4AC;</span>
-                <span>SUPPORT INQUIRIES</span>
+                <span style="color:#138808;">&#x1F3F3;&#xFE0F;</span>
+                <span>TOTAL PARTIES</span>
             </div>
-            <div class="adm-stat-val">0</div>
+            <div class="adm-stat-val"><asp:Label ID="lblTotalParties" runat="server" Text="0" /></div>
             <div class="adm-stat-footer">
-                <span style="color:#6B7280;">Unread</span>
-                <a href='<%=ResolveUrl("~/Admin/SupportInbox.aspx")%>' class="adm-stat-link">View Inbox &rarr;</a>
+                <span style="color:#6B7280;">Registered Parties</span>
             </div>
         </div>
 
     </div>
 
-    <!-- ══ TWO CARDS: RECENT USER ONBOARDING + LIVE VOTE STREAM ══ -->
+    <!-- ══ TWO CARDS: RECENT REGISTRATIONS + RECENT VOTES ══ -->
     <div class="adm-two-cards-grid">
 
-        <!-- Card 1: Recent User Onboarding -->
+        <!-- Card 1: Recent Registrations -->
         <div class="adm-card">
-            <h2 class="adm-card-title">Recent User Onboarding</h2>
-            <table class="adm-table">
-                <thead>
-                    <tr>
-                        <th>NAME</th>
-                        <th>VOTER ID</th>
-                        <th>JOINED AT</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">Rahul Gandhi</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">rahul@example.com</span>
-                        </td>
-                        <td><span class="adm-chip-pink">ABC1234567</span></td>
-                        <td style="color:#4B5563;">12 Oct, 2026</td>
-                    </tr>
+            <h2 class="adm-card-title">Recent Registrations</h2>
+            <asp:Repeater ID="rptRecentRegistrations" runat="server">
+                <HeaderTemplate>
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>VOTER ID</th>
+                                <th>JOINED AT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                </HeaderTemplate>
+                <ItemTemplate>
                     <tr>
                         <td>
-                            <strong style="color:var(--navy-dk);display:block;">Priya Sharma</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">priya@example.com</span>
+                            <strong style="color:var(--navy-dk);display:block;"><%# Eval("FullName") %></strong>
+                            <span style="font-size:0.76rem;color:#6B7280;"><%# Eval("Email") %></span>
                         </td>
-                        <td><span class="adm-chip-pink">DEF2345678</span></td>
-                        <td style="color:#4B5563;">11 Oct, 2026</td>
+                        <td><span class="adm-chip-pink"><%# Eval("VoterIdNumber") %></span></td>
+                        <td style="color:#4B5563;"><%# Eval("CreatedAt", "{0:dd MMM, yyyy}") %></td>
                     </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">Amit Kumar</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">amit@example.com</span>
-                        </td>
-                        <td><span class="adm-chip-pink">GHI3456789</span></td>
-                        <td style="color:#4B5563;">10 Oct, 2026</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">Sunita Devi</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">sunita@example.com</span>
-                        </td>
-                        <td><span class="adm-chip-pink">JKL4567890</span></td>
-                        <td style="color:#4B5563;">09 Oct, 2026</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">Mohammed Raza</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">mraza@example.com</span>
-                        </td>
-                        <td><span class="adm-chip-pink">MNO5678901</span></td>
-                        <td style="color:#4B5563;">08 Oct, 2026</td>
-                    </tr>
-                </tbody>
-            </table>
+                </ItemTemplate>
+                <FooterTemplate>
+                        </tbody>
+                    </table>
+                </FooterTemplate>
+            </asp:Repeater>
         </div>
 
-        <!-- Card 2: Live Vote Stream -->
+        <!-- Card 2: Recent Votes -->
         <div class="adm-card">
-            <h2 class="adm-card-title">Live Vote Stream</h2>
-            <table class="adm-table">
-                <thead>
-                    <tr>
-                        <th>PARTY / CONSTITUENCY</th>
-                        <th>TIMESTAMP</th>
-                        <th>STATUS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">BJP</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">New Delhi (Constituency 01)</span>
-                        </td>
-                        <td style="color:#4B5563;">10 mins ago</td>
-                        <td><span class="adm-pill-recorded">RECORDED</span></td>
-                    </tr>
+            <h2 class="adm-card-title">Recent Votes</h2>
+            <asp:Repeater ID="rptRecentVotes" runat="server">
+                <HeaderTemplate>
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th>PARTY</th>
+                                <th>TIMESTAMP</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                </HeaderTemplate>
+                <ItemTemplate>
                     <tr>
                         <td>
-                            <strong style="color:var(--navy-dk);display:block;">NOTA</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">Amethi (Constituency 14)</span>
+                            <strong style="color:var(--navy-dk);display:block;"><%# Eval("PartyName") %></strong>
                         </td>
-                        <td style="color:#4B5563;">18 mins ago</td>
-                        <td><span class="adm-pill-recorded">RECORDED</span></td>
+                        <td style="color:#4B5563;"><%# Eval("VotedAt", "{0:dd MMM, hh:mm tt}") %></td>
+                        <td><span class="adm-pill-recorded">Verified</span></td>
                     </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">NOTA</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">Varanasi (Constituency 22)</span>
-                        </td>
-                        <td style="color:#4B5563;">25 mins ago</td>
-                        <td><span class="adm-pill-recorded">RECORDED</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">BSP</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">Lucknow (Constituency 05)</span>
-                        </td>
-                        <td style="color:#4B5563;">32 mins ago</td>
-                        <td><span class="adm-pill-recorded">RECORDED</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong style="color:var(--navy-dk);display:block;">BJP</strong>
-                            <span style="font-size:0.76rem;color:#6B7280;">Gandhinagar (Constituency 03)</span>
-                        </td>
-                        <td style="color:#4B5563;">41 mins ago</td>
-                        <td><span class="adm-pill-recorded">RECORDED</span></td>
-                    </tr>
-                </tbody>
-            </table>
+                </ItemTemplate>
+                <FooterTemplate>
+                        </tbody>
+                    </table>
+                </FooterTemplate>
+            </asp:Repeater>
         </div>
 
     </div>

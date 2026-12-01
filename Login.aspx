@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Login" Language="C#" MasterPageFile="~/Auth.Master"
+<%@ Page Title="Login" Language="C#" MasterPageFile="~/Auth.Master"
     AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="janmatbharat.Login" %>
 
 <%-- ── TOPBAR RIGHT: "Don't have an account? Register →" ── --%>
@@ -56,6 +56,7 @@
 
             <!-- Login Button -->
             <asp:Button ID="btnLogin" runat="server" CssClass="btn-auth-submit" Text="Login" CausesValidation="true" OnClick="btnLogin_Click" />
+            <asp:Label ID="lblError" runat="server" CssClass="field-error" EnableViewState="false" />
 
             <!-- New voter? Register here -->
             <div class="auth-switch-text">

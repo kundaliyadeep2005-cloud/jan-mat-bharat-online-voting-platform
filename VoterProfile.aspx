@@ -8,8 +8,8 @@
             <!-- Grey round 👤 avatar -->
             <div class="voter-avatar-circle" role="img" aria-label="Avatar">&#x1F464;</div>
 
-            <!-- "Rahul Gandhi" bold -->
-            <h1 class="voter-name-bold">Rahul Gandhi</h1>
+            <!-- Voter Full Name bold -->
+            <h1 class="voter-name-bold"><asp:Label ID="lblName" runat="server" /></h1>
 
             <!-- Green pill "Verified Citizen" -->
             <div class="voter-badge-pill">Verified Citizen</div>
@@ -18,19 +18,19 @@
             <div class="voter-info-grid-box">
                 <div class="voter-info-item">
                     <label>Email Address</label>
-                    <span>rahul@example.com</span>
+                    <asp:Label ID="lblEmail" runat="server" />
                 </div>
                 <div class="voter-info-item">
                     <label>Voter ID Number</label>
-                    <span>ABC1234567</span>
+                    <asp:Label ID="lblVoterId" runat="server" />
                 </div>
                 <div class="voter-info-item">
                     <label>Registered State</label>
-                    <span>Uttar Pradesh (UP)</span>
+                    <asp:Label ID="lblState" runat="server" />
                 </div>
                 <div class="voter-info-item">
                     <label>Date of Birth</label>
-                    <span>19/06/1970</span>
+                    <asp:Label ID="lblDob" runat="server" />
                 </div>
             </div>
 

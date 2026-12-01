@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Cast Your Vote" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CastVote.aspx.cs" Inherits="janmatbharat.CastVote" %>
+<%@ Page Title="Cast Your Vote" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CastVote.aspx.cs" Inherits="janmatbharat.CastVote" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <div class="castvote-page-wrap">
@@ -122,6 +122,7 @@
 
                     <!-- Verify & Submit Vote button -->
                     <asp:Button ID="btnSubmitVote" runat="server" CssClass="btn-verify-submit" Text="✓ Verify &amp; Submit Vote" CausesValidation="true" OnClick="btnSubmitVote_Click" />
+                    <asp:Label ID="lblError" runat="server" CssClass="field-error" />
 
                     <div class="vote-security-note">
                         &#x24D8; For security reasons, please enter your password to verify your identity and cast your vote.

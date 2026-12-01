@@ -4,9 +4,7 @@
 
     <!-- ══ FULL-WIDTH HERO BANNER (220px tall, pure CSS background with grey fallback) ══ -->
     <div class="home-hero-wrap">
-        <div class="home-hero-banner" role="img" aria-label="Jan-Mat Bharat Banner">
-            <span class="home-hero-text">&#x1F1EE;&#x1F1F3; जन-मत भारत</span>
-        </div>
+        <div class="home-hero-banner" role="img" aria-label="Jan-Mat Bharat Banner"></div>
     </div>
 
     <!-- ══ CENTERED ON WHITE INTRO ══ -->

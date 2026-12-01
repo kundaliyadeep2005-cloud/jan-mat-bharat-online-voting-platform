@@ -13,7 +13,7 @@
 
     <!-- ══ SLIM TOP BAR ══ -->
     <header class="auth-topbar">
-        <a class="auth-brand" id="lnkAuthBrand" href='<%=ResolveUrl("~/Default.aspx")%>'>जन-मत भारत</a>
+        <span class="auth-brand" id="lnkAuthBrand">जन-मत भारत</span>
         <div class="auth-topbar-right">
             <asp:ContentPlaceHolder ID="TopBarLink" runat="server">
                 <span class="auth-topbar-text">Already have an account?</span>

@@ -99,6 +99,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include=".gitignore" />
     <Content Include="About.aspx" />
     <Content Include="Content\Site.css" />
     <Content Include="Default.aspx" />
@@ -108,9 +109,7 @@
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\VoterRegistry.aspx" />
     <Content Include="Admin\BallotRecords.aspx" />
-    <Content Include="Admin\ContentManagement.aspx" />
     <Content Include="Admin\Settings.aspx" />
-    <Content Include="Admin\SupportInbox.aspx" />
     <Content Include="CastVote.aspx" />
     <Content Include="Support.aspx" />
     <Content Include="Auth.Master" />
@@ -126,6 +125,7 @@
     <Content Include="Bundle.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Db.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
@@ -181,26 +181,12 @@
     <Compile Include="Admin\BallotRecords.aspx.designer.cs">
       <DependentUpon>BallotRecords.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Admin\ContentManagement.aspx.cs">
-      <DependentUpon>ContentManagement.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\ContentManagement.aspx.designer.cs">
-      <DependentUpon>ContentManagement.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Admin\Settings.aspx.cs">
       <DependentUpon>Settings.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Admin\Settings.aspx.designer.cs">
       <DependentUpon>Settings.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Admin\SupportInbox.aspx.cs">
-      <DependentUpon>SupportInbox.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Admin\SupportInbox.aspx.designer.cs">
-      <DependentUpon>SupportInbox.aspx</DependentUpon>
     </Compile>
     <Compile Include="Auth.Master.cs">
       <DependentUpon>Auth.Master</DependentUpon>

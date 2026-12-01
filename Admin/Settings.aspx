@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Global Settings" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="janmatbharat.Admin.Settings" %>
+<%@ Page Title="Global Settings" Language="C#" MasterPageFile="~/Admin.Master" AutoEventWireup="true" CodeBehind="Settings.aspx.cs" Inherits="janmatbharat.Admin.Settings" %>
 
 <asp:Content ID="body" ContentPlaceHolderID="MainContent" runat="server">
 
@@ -96,6 +96,7 @@
 
         <!-- Full-width blue button: ☁ Deploy System Changes -->
         <asp:Button ID="btnDeploySettings" runat="server" CssClass="adm-deploy-btn" Text="☁ Deploy System Changes" CausesValidation="true" OnClick="btnDeploySettings_Click" />
+        <asp:Label ID="lblMessage" runat="server" CssClass="field-success" EnableViewState="false" />
 
     </div>
 

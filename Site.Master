@@ -27,8 +27,8 @@
                 <li><a href='<%=ResolveUrl("~/VoterProfile.aspx")%>' id="lnkNavVoterProfile" class='<%= (pageName.Equals("VoterProfile.aspx", StringComparison.OrdinalIgnoreCase) || pageName.Equals("VoterProfile", StringComparison.OrdinalIgnoreCase)) ? "active" : "" %>'>VOTER PROFILE</a></li>
             </ul>
             <div class="jm-nav-user">
-                <span class="jm-user-pill" id="lblNavUser">Rahul Gandhi</span>
-                <a href='<%=ResolveUrl("~/Login.aspx")%>' class="jm-btn-signout" id="btnSignOut">SIGN OUT</a>
+                <asp:Label ID="lblNavUser" runat="server" CssClass="jm-user-pill" Text="Guest" />
+                <asp:LinkButton ID="btnSignOut" runat="server" CssClass="jm-btn-signout" CausesValidation="false" OnClick="btnSignOut_Click">SIGN OUT</asp:LinkButton>
             </div>
         </nav>
     </header>

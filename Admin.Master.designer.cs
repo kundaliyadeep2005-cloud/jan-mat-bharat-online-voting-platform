@@ -10,5 +10,7 @@ namespace janmatbharat
     {
         protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+        protected global::System.Web.UI.WebControls.LinkButton lnkSidebarSignOut;
+        protected global::System.Web.UI.WebControls.LinkButton lnkTopbarSignOut;
     }
 }

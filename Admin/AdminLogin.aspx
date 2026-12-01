@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdminLogin.aspx.cs" Inherits="janmatbharat.Admin.AdminLogin" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AdminLogin.aspx.cs" Inherits="janmatbharat.Admin.AdminLogin" %>
 <!DOCTYPE html>
 <html lang="hi">
 <head runat="server">
@@ -52,6 +52,7 @@
 
             <!-- Full-width navy-to-indigo gradient button "Login to Admin" -->
             <asp:Button ID="btnAdminLogin" runat="server" CssClass="btn-admin-gradient" Text="Login to Admin" CausesValidation="true" OnClick="btnAdminLogin_Click" />
+            <asp:Label ID="lblError" runat="server" CssClass="field-error" EnableViewState="false" />
 
         </div>
 

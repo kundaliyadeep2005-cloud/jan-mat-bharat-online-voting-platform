@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -11,7 +11,18 @@ namespace janmatbharat
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Display logged-in user's name in navbar
+            if (Session["FullName"] != null)
+            {
+                lblNavUser.Text = Session["FullName"].ToString();
+            }
+        }
 
+        protected void btnSignOut_Click(object sender, EventArgs e)
+        {
+            // Clear session and redirect to voter login
+            Session.Abandon();
+            Response.Redirect("~/Login.aspx");
         }
     }
 }

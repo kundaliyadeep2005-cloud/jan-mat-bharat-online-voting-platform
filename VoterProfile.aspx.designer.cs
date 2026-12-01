@@ -8,5 +8,10 @@ namespace janmatbharat
 {
     public partial class VoterProfile
     {
+        protected global::System.Web.UI.WebControls.Label lblName;
+        protected global::System.Web.UI.WebControls.Label lblEmail;
+        protected global::System.Web.UI.WebControls.Label lblVoterId;
+        protected global::System.Web.UI.WebControls.Label lblState;
+        protected global::System.Web.UI.WebControls.Label lblDob;
     }
 }
