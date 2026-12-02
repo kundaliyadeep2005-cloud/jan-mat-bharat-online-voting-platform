@@ -20,7 +20,7 @@ namespace janmatbharat
 
         protected void btnSignOut_Click(object sender, EventArgs e)
         {
-            // Clear session and redirect to voter login
+            // Clear Session only (LastEmail cookie is preserved)
             Session.Abandon();
             Response.Redirect("~/Login.aspx");
         }

@@ -1,21 +1,14 @@
 using System;
 using System.Data.SqlClient;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace janmatbharat.Admin
 {
-    public partial class VoterRegistry : Page
+    // Inheritance: inherits AdminBasePage for automatic admin role check
+    public partial class VoterRegistry : AdminBasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Protect admin page
-            if (Session["Role"] == null || Session["Role"].ToString() != "Admin")
-            {
-                Response.Redirect("~/Admin/AdminLogin.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 BindVoters();

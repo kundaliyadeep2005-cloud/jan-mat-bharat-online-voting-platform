@@ -1,20 +1,13 @@
 using System;
 using System.Data;
-using System.Web.UI;
 
 namespace janmatbharat.Admin
 {
-    public partial class BallotRecords : Page
+    // Inheritance: inherits AdminBasePage for automatic admin role check
+    public partial class BallotRecords : AdminBasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Protect admin page
-            if (Session["Role"] == null || Session["Role"].ToString() != "Admin")
-            {
-                Response.Redirect("~/Admin/AdminLogin.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 LoadBallotRecords();

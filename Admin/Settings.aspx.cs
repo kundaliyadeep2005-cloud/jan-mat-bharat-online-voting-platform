@@ -1,21 +1,14 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Web.UI;
 
 namespace janmatbharat.Admin
 {
-    public partial class Settings : Page
+    // Inheritance: inherits AdminBasePage for automatic admin role check
+    public partial class Settings : AdminBasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Protect admin page
-            if (Session["Role"] == null || Session["Role"].ToString() != "Admin")
-            {
-                Response.Redirect("~/Admin/AdminLogin.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 LoadSettings();

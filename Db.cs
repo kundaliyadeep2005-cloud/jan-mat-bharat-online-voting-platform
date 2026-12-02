@@ -8,6 +8,19 @@ namespace janmatbharat
     // Helper class for ADO.NET database operations
     public static class Db
     {
+        // Delegate & Event: notified whenever a vote is cast
+        public delegate void VoteCastHandler(int userId, string partyShortName);
+        public static event VoteCastHandler OnVoteCast;
+
+        // Raises the OnVoteCast event if subscribers exist
+        public static void RaiseVoteCast(int userId, string partyShortName)
+        {
+            if (OnVoteCast != null)
+            {
+                OnVoteCast(userId, partyShortName);
+            }
+        }
+
         // Returns a new SqlConnection using the Web.config connection string
         public static SqlConnection GetConnection()
         {

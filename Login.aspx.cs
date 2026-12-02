@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web;
 using System.Web.UI;
 
 namespace janmatbharat
@@ -9,7 +10,14 @@ namespace janmatbharat
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                // Cookie: pre-fill email if LastEmail cookie exists
+                if (Request.Cookies["LastEmail"] != null)
+                {
+                    txtEmail.Text = Request.Cookies["LastEmail"].Value;
+                }
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -37,7 +45,12 @@ namespace janmatbharat
                         return;
                     }
 
-                    // Store user details in Session and redirect to Home
+                    // Cookie: save last logged-in email for 7 days
+                    HttpCookie emailCookie = new HttpCookie("LastEmail", txtEmail.Text.Trim());
+                    emailCookie.Expires = DateTime.Now.AddDays(7);
+                    Response.Cookies.Add(emailCookie);
+
+                    // Session State: store user details and redirect to Home
                     Session["UserId"] = dt.Rows[0]["UserId"];
                     Session["FullName"] = dt.Rows[0]["FullName"].ToString();
                     Session["Role"] = "Voter";

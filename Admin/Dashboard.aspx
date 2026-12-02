@@ -10,6 +10,11 @@
                 <span>Governance dashboard for electoral oversight.</span>
                 <span class="adm-badge-in">IN</span>
             </div>
+            <div style="font-size:0.8rem;color:#6B7280;margin-top:4px;">
+                Total Visits: <strong><asp:Label ID="lblTotalVisits" runat="server" Text="0" /></strong>
+                &nbsp;|&nbsp;
+                Online Users: <strong><asp:Label ID="lblOnlineUsers" runat="server" Text="0" /></strong>
+            </div>
         </div>
     </div>
 

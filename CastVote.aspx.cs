@@ -1,21 +1,17 @@
 using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
-using System.Web.UI;
 using System.Web.UI.WebControls;
+using janmatbharat.Models;
 
 namespace janmatbharat
 {
-    public partial class CastVote : Page
+    // Inheritance: inherits VoterBasePage for automatic voter session check
+    public partial class CastVote : VoterBasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Protect page: require logged-in user
-            if (Session["UserId"] == null)
-            {
-                Response.Redirect("Login.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 int userId = Convert.ToInt32(Session["UserId"]);
@@ -47,12 +43,6 @@ namespace janmatbharat
 
         protected void btnSubmitVote_Click(object sender, EventArgs e)
         {
-            if (Session["UserId"] == null)
-            {
-                Response.Redirect("Login.aspx");
-                return;
-            }
-
             if (Page.IsValid)
             {
                 string shortName = GetSelectedPartyShortName();
@@ -61,6 +51,9 @@ namespace janmatbharat
                     lblError.Text = "Please select a party or NOTA.";
                     return;
                 }
+
+                // ViewState: store selected party short name
+                ViewState["Party"] = shortName;
 
                 int userId = Convert.ToInt32(Session["UserId"]);
                 bool voteSaved = false;
@@ -105,25 +98,38 @@ namespace janmatbharat
                         return;
                     }
 
-                    // 3. Look up PartyId by ShortName and record the vote
-                    object partyIdObj = Db.ExecuteScalar(
-                        "SELECT PartyId FROM Parties WHERE ShortName = @s",
-                        new SqlParameter("@s", shortName)
-                    );
+                    // 3. Load parties into List<Party> and find selected party with Lambda
+                    DataTable dtParties = Db.GetTable("SELECT PartyId, PartyName, ShortName FROM Parties");
+                    List<Party> parties = new List<Party>();
+                    foreach (DataRow row in dtParties.Rows)
+                    {
+                        parties.Add(new Party(
+                            Convert.ToInt32(row["PartyId"]),
+                            row["PartyName"].ToString(),
+                            row["ShortName"].ToString()
+                        ));
+                    }
 
-                    if (partyIdObj == null)
+                    // Lambda expression: find matching Party object
+                    Party selectedParty = parties.Find(p => p.ShortName == shortName);
+                    if (selectedParty == null)
                     {
                         lblError.Text = "Selected party was not found.";
                         return;
                     }
 
-                    int partyId = Convert.ToInt32(partyIdObj);
-
                     Db.ExecuteNonQuery(
                         "INSERT INTO Votes (UserId, PartyId) VALUES (@u, @p)",
                         new SqlParameter("@u", userId),
-                        new SqlParameter("@p", partyId)
+                        new SqlParameter("@p", selectedParty.PartyId)
                     );
+
+                    // Lambda Func<string, string>: format confirmation message from ViewState
+                    Func<string, string> formatConfirm = p => "Vote recorded for " + p;
+                    lblError.Text = formatConfirm(ViewState["Party"].ToString());
+
+                    // Event: notify subscribers (logs vote to App_Data/VoteLog.txt)
+                    Db.RaiseVoteCast(userId, selectedParty.ShortName);
 
                     voteSaved = true;
                 }

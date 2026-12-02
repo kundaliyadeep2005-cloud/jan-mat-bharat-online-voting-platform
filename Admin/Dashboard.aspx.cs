@@ -1,19 +1,12 @@
 using System;
-using System.Web.UI;
 
 namespace janmatbharat.Admin
 {
-    public partial class Dashboard : Page
+    // Inheritance: inherits AdminBasePage for automatic admin role check
+    public partial class Dashboard : AdminBasePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Protect admin page
-            if (Session["Role"] == null || Session["Role"].ToString() != "Admin")
-            {
-                Response.Redirect("~/Admin/AdminLogin.aspx");
-                return;
-            }
-
             if (!IsPostBack)
             {
                 LoadDashboardData();
@@ -22,6 +15,10 @@ namespace janmatbharat.Admin
 
         private void LoadDashboardData()
         {
+            // Application State: display total visits and online users
+            lblTotalVisits.Text = (Application["TotalVisits"] ?? 0).ToString();
+            lblOnlineUsers.Text = (Application["OnlineUsers"] ?? 0).ToString();
+
             // Load stat card counts
             lblTotalVoters.Text = Db.ExecuteScalar(
                 "SELECT COUNT(*) FROM Users u INNER JOIN Roles r ON u.RoleId = r.RoleId WHERE r.RoleName = 'Voter'"
